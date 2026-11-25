@@ -1,5 +1,6 @@
 package com.greencharge;
 
+import java.net.URI;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.OffsetDateTime;
@@ -24,14 +25,14 @@ class GenerationClient {
                 .build();
         var factory = new JdkClientHttpRequestFactory(httpClient);
         factory.setReadTimeout(Duration.ofSeconds(8));
-        client = RestClient.builder().baseUrl("https://api.carbonintensity.org.uk")
+        client = RestClient.builder()
                 .requestFactory(factory)
                 .build();
     }
 
     List<Slot> fetch(Instant from, Instant to) {
         var response = client.get()
-                .uri("/generation/{from}/{to}", TIME_FORMAT.format(from), TIME_FORMAT.format(to))
+                .uri(URI.create("https://api.carbonintensity.org.uk/generation/" + TIME_FORMAT.format(from) + "/" + TIME_FORMAT.format(to)))
                 .retrieve()
                 .body(GenerationResponse.class);
         if (response == null || response.data() == null) {
