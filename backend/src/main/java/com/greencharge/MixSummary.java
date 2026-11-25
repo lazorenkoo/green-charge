@@ -5,11 +5,8 @@ import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Set;
 
 class MixSummary {
-    private static final Set<String> CLEAN = Set.of("biomass", "nuclear", "hydro", "wind", "solar");
-
     static DailyMix from(LocalDate date, List<GenerationClient.Slot> slots, int expected) {
         var seen = new HashSet<Instant>();
         var shares = new LinkedHashMap<String, Double>();
@@ -23,7 +20,9 @@ class MixSummary {
             }
         }
         shares.replaceAll((fuel, total) -> total / seen.size());
-        double clean = CLEAN.stream().mapToDouble(fuel -> shares.getOrDefault(fuel, 0.0)).sum();
+        double clean = shares.entrySet().stream()
+                .filter(entry -> CleanEnergy.includes(entry.getKey()))
+                .mapToDouble(java.util.Map.Entry::getValue).sum();
         return new DailyMix(date, shares, seen.isEmpty() ? null : clean, seen.size(), expected);
     }
 }
