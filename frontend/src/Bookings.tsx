@@ -1,10 +1,13 @@
+import { ApiError } from './api';
+import { BookingForm } from './BookingForm';
 import { useEffect, useState } from 'react';
-import { cancelReservation, loadChargers, loadReservations, type Charger, type Reservation } from './bookingApi';
+import { cancelReservation, createReservation, loadChargers, loadReservations, type Charger, type Reservation } from './bookingApi';
 import { ReservationList } from './ReservationList';
 
 export function Bookings() {
   const [data, setData] = useState<{ chargers: Charger[]; reservations: Reservation[] }>();
   const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
   const [cancelling, setCancelling] = useState<string | null>(null);
 
   useEffect(() => {
@@ -28,7 +31,26 @@ export function Bookings() {
     }
   }
 
+  async function book(input: Parameters<typeof createReservation>[0]) {
+    setError('');
+    setSaving(true);
+    try {
+      const booking = await createReservation(input);
+      setData(current => current && { ...current, reservations: [...current.reservations, booking]
+        .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt)) });
+    } catch (error) {
+      const status = error instanceof ApiError ? error.status : 0;
+      if (status === 409) setError('This charger is already booked at that time.');
+      else if (status === 400) setError('Choose a future start and a duration of 1 to 6 hours.');
+      else if (status === 404) setError('This charger is no longer available.');
+      else setError('Could not create the booking. Try again.');
+    } finally {
+      setSaving(false);
+    }
+  }
+
   return <>
+    {data && <BookingForm chargers={data.chargers} saving={saving} onBook={book} />}
     {error && <p role="alert">{error}</p>}
     {data ? <ReservationList {...data} cancelling={cancelling} onCancel={cancel} />
       : !error && <p role="status">Loading bookings...</p>}

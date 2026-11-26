@@ -6,10 +6,16 @@ export type DailyMix = {
   expectedSlots: number;
 };
 
+export class ApiError extends Error {
+  constructor(readonly status: number) {
+    super('Request failed (' + status + ')');
+  }
+}
+
 export async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await fetch('/api' + path, options);
   if (!response.ok) {
-    throw new Error('Request failed (' + response.status + ')');
+    throw new ApiError(response.status);
   }
   if (response.status === 204) {
     return undefined as T;
