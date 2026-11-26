@@ -1,3 +1,4 @@
+import { BookingCalendar } from './BookingWeek';
 import { ApiError } from './api';
 import { BookingForm } from './BookingForm';
 import { useEffect, useState } from 'react';
@@ -51,6 +52,7 @@ export function Bookings() {
 
   return <>
     {data && <BookingForm chargers={data.chargers} saving={saving} onBook={book} />}
+    {data && <BookingCalendar {...data} />}
     {error && <p role="alert">{error}</p>}
     {data ? <ReservationList {...data} cancelling={cancelling} onCancel={cancel} />
       : !error && <p role="status">Loading bookings...</p>}
