@@ -24,5 +24,12 @@ class ReservationRepository {
                 .param("ownerId", ownerId).query(Reservation.class).list();
     }
 
+    boolean cancel(UUID ownerId, UUID reservationId) {
+        return db.sql("DELETE FROM reservations WHERE owner_id = :ownerId AND id = :id")
+                .param("ownerId", ownerId)
+                .param("id", reservationId)
+                .update() == 1;
+    }
+
     record Reservation(UUID id, int chargerId, OffsetDateTime startsAt, OffsetDateTime endsAt) {}
 }
