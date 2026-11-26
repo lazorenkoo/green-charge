@@ -1,0 +1,27 @@
+:root {
+  font: 16px/1.55 system-ui, sans-serif;
+  color: #19251d;
+  background: #fbfcfa;
+}
+
+body { margin: 0; }
+main { max-width: 66rem; margin: auto; padding: 1rem; }
+h1 { margin: 0.6rem 0 1.5rem; }
+h2 { margin: 0 0 0.6rem; font-size: 1.25rem; }
+main > section, main > form { border-top: 1px solid #d5e4da; padding: 1rem 0; }
+form label { display: block; margin-bottom: 0.65rem; }
+
+input, select, button {
+  box-sizing: border-box;
+  max-width: 100%;
+  font: inherit;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid #a4b6a9;
+  border-radius: 0.3rem;
+  background: white;
+  color: inherit;
+}
+
+button { cursor: pointer; color: #245c39; }
+button:disabled { cursor: default; opacity: 0.65; }
+:focus-visible { outline: 2px solid #245c39; outline-offset: 2px; }

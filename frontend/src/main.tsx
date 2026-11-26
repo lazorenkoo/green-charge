@@ -1,3 +1,4 @@
+import './styles.css';
 import { Bookings } from './Bookings';
 import { ChargingPlanner } from './ChargingPlanner';
 import { EnergyMix } from './EnergyMix';
