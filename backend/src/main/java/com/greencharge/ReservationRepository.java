@@ -1,6 +1,7 @@
 package com.greencharge;
 
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.context.annotation.Profile;
@@ -29,6 +30,23 @@ class ReservationRepository {
                 .param("ownerId", ownerId)
                 .param("id", reservationId)
                 .update() == 1;
+    }
+
+    Reservation create(UUID ownerId, int chargerId, ReservationPeriod period) {
+        var id = UUID.randomUUID();
+        var startsAt = period.start().atOffset(ZoneOffset.UTC);
+        var endsAt = period.end().atOffset(ZoneOffset.UTC);
+        db.sql("""
+                INSERT INTO reservations (id, charger_id, owner_id, starts_at, ends_at)
+                VALUES (:id, :chargerId, :ownerId, :startsAt, :endsAt)
+                """)
+                .param("id", id)
+                .param("chargerId", chargerId)
+                .param("ownerId", ownerId)
+                .param("startsAt", startsAt)
+                .param("endsAt", endsAt)
+                .update();
+        return new Reservation(id, chargerId, startsAt, endsAt);
     }
 
     record Reservation(UUID id, int chargerId, OffsetDateTime startsAt, OffsetDateTime endsAt) {}
