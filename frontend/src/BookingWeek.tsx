@@ -1,3 +1,4 @@
+import './bookingWeek.css';
 import { useState } from 'react';
 import { bookingDay, groupBookings } from './bookingCalendar';
 import type { Charger, Reservation } from './bookingApi';
@@ -15,7 +16,7 @@ export function BookingCalendar({ chargers, reservations }: { chargers: Charger[
     <h2>Booking calendar</h2>
     <button onClick={() => setWeek(week - 1)}>Previous week</button>
     <button onClick={() => setWeek(week + 1)}>Next week</button>
-    <ol aria-label="Week in UK time">{Array.from({ length: 7 }, (_, offset) => {
+    <ol className="booking-week" aria-label="Week in UK time">{Array.from({ length: 7 }, (_, offset) => {
       const date = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), monday + offset));
       const day = date.toISOString().slice(0, 10);
       return <li key={day}><h3>{dayLabel.format(date)}</h3>

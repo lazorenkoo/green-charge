@@ -1,0 +1,25 @@
+.booking-week {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.booking-week > li {
+  min-height: 5rem;
+  padding: 0.65rem;
+  border: 1px solid #d5e4da;
+  border-radius: 0.5rem;
+  background: #f4faf6;
+}
+
+.booking-week h3 {
+  margin: 0 0 0.45rem;
+  font-size: 0.9rem;
+}
+
+.booking-week ul {
+  padding-inline-start: 1rem;
+  overflow-wrap: anywhere;
+}
