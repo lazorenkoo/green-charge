@@ -20,3 +20,9 @@ export async function request<T>(path: string, options?: RequestInit): Promise<T
 export function loadDailyMix(signal: AbortSignal) {
   return request<DailyMix[]>('/energy-mix', { signal });
 }
+
+type ChargingWindow = { from: string; to: string; cleanShare: number };
+
+export function loadChargingWindow(hours: number) {
+  return request<ChargingWindow>('/charging-window?hours=' + hours);
+}
