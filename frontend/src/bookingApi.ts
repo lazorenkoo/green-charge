@@ -21,3 +21,20 @@ export function loadChargers(signal?: AbortSignal) {
 export function loadReservations(signal?: AbortSignal) {
   return request<Reservation[]>('/reservations', { headers: bookingHeaders(), signal });
 }
+
+type BookingInput = { chargerId: number; start: string; hours: number };
+
+export function createReservation(booking: BookingInput) {
+  return request<Reservation>('/reservations', {
+    method: 'POST',
+    headers: { ...bookingHeaders(), 'Content-Type': 'application/json' },
+    body: JSON.stringify(booking),
+  });
+}
+
+export function cancelReservation(id: string) {
+  return request<void>('/reservations/' + encodeURIComponent(id), {
+    method: 'DELETE',
+    headers: bookingHeaders(),
+  });
+}
