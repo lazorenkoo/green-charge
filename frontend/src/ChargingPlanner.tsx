@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { loadChargingOptions, type ChargingWindow } from './api';
 
-export function ChargingPlanner() {
+export function ChargingPlanner({ onBook }: { onBook: (window: ChargingWindow) => void }) {
   const [hours, setHours] = useState(2);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -39,7 +39,9 @@ export function ChargingPlanner() {
     <button disabled={busy || !Number.isInteger(hours) || hours < 1 || hours > 6} onClick={find}>{busy ? 'Searching...' : 'Find window'}</button>
     <p role="status">{message}</p>
     {options.length > 0 && <ol>{options.map(({ from, to, cleanShare }) => (
-      <li key={from}>{format.formatRange(new Date(from), new Date(to))} UK time: {cleanShare.toFixed(1)}% clean</li>
+      <li key={from}>{format.formatRange(new Date(from), new Date(to))} UK time: {cleanShare.toFixed(1)}% clean
+        {' '}<button onClick={() => onBook({ from, to, cleanShare })}>Book this window</button>
+      </li>
     ))}</ol>}
   </section>;
 }

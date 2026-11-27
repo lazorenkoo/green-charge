@@ -1,11 +1,11 @@
 import { BookingCalendar } from './BookingWeek';
 import { ApiError } from './api';
-import { BookingForm } from './BookingForm';
+import { BookingForm, type BookingDraft } from './BookingForm';
 import { useEffect, useState } from 'react';
 import { cancelReservation, createReservation, loadChargers, loadReservations, type Charger, type Reservation } from './bookingApi';
 import { ReservationList } from './ReservationList';
 
-export function Bookings() {
+export function Bookings({ draft }: { draft?: BookingDraft & { version: number } }) {
   const [data, setData] = useState<{ chargers: Charger[]; reservations: Reservation[] }>();
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
@@ -51,7 +51,7 @@ export function Bookings() {
   }
 
   return <>
-    {data && <BookingForm chargers={data.chargers} saving={saving} onBook={book} />}
+    {data && <BookingForm key={draft?.version} draft={draft} chargers={data.chargers} saving={saving} onBook={book} />}
     {data && <BookingCalendar {...data} />}
     {error && <p role="alert">{error}</p>}
     {data ? <ReservationList {...data} cancelling={cancelling} onCancel={cancel} />

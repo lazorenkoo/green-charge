@@ -1,9 +1,26 @@
 import './styles.css';
+import { useState } from 'react';
 import { Bookings } from './Bookings';
+import type { BookingDraft } from './BookingForm';
 import { ChargingPlanner } from './ChargingPlanner';
 import { EnergyMix } from './EnergyMix';
+import type { ChargingWindow } from './api';
 import { createRoot } from 'react-dom/client';
 
-createRoot(document.getElementById('root')!).render(
-  <main><h1>Green Charge</h1><EnergyMix /><ChargingPlanner /><Bookings /></main>,
-);
+function App() {
+  const [draft, setDraft] = useState<BookingDraft & { version: number }>();
+
+  function bookWindow({ from, to }: ChargingWindow) {
+    const hours = (Date.parse(to) - Date.parse(from)) / 3_600_000;
+    setDraft(previous => ({ start: from, hours, version: (previous?.version ?? 0) + 1 }));
+  }
+
+  return <main>
+    <h1>Green Charge</h1>
+    <EnergyMix />
+    <ChargingPlanner onBook={bookWindow} />
+    <Bookings draft={draft} />
+  </main>;
+}
+
+createRoot(document.getElementById('root')!).render(<App />);

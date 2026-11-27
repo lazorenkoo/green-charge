@@ -1,4 +1,4 @@
-import type { FormEvent } from 'react';
+import { useEffect, useRef, type FormEvent } from 'react';
 import type { Charger } from './bookingApi';
 
 export type BookingDraft = { start: string; hours: number };
@@ -16,6 +16,11 @@ type Props = {
 };
 
 export function BookingForm({ chargers, saving, onBook, draft }: Props) {
+  const chargerSelect = useRef<HTMLSelectElement>(null);
+  useEffect(() => {
+    if (draft) chargerSelect.current?.focus();
+  }, [draft]);
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const fields = new FormData(event.currentTarget);
@@ -27,7 +32,7 @@ export function BookingForm({ chargers, saving, onBook, draft }: Props) {
 
   return <form onSubmit={submit}>
     <h2>Book a charger</h2>
-    <label>Charger <select name="charger" required>
+    <label>Charger <select ref={chargerSelect} name="charger" required>
       <option value="">Choose a charger</option>
       {chargers.map(charger => <option key={charger.id} value={charger.id}>{charger.name}, {charger.location}</option>)}
     </select></label>
