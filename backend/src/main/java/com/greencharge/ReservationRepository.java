@@ -49,6 +49,11 @@ class ReservationRepository {
         return new Reservation(id, chargerId, startsAt, endsAt);
     }
 
+    boolean chargerExists(int chargerId) {
+        return db.sql("SELECT EXISTS (SELECT 1 FROM chargers WHERE id = :id)")
+                .param("id", chargerId).query(Boolean.class).single();
+    }
+
     List<BusyPeriod> busyPeriods(int chargerId, OffsetDateTime from, OffsetDateTime to) {
         return db.sql("""
                 SELECT starts_at, ends_at FROM reservations
