@@ -3,7 +3,7 @@ import { loadChargingOptions, type ChargingWindow } from './api';
 
 import { loadChargers, type Charger } from './bookingApi';
 
-export function ChargingPlanner({ onBook }: { onBook: (window: ChargingWindow) => void }) {
+export function ChargingPlanner({ onBook }: { onBook: (window: ChargingWindow, chargerId?: number) => void }) {
   const [hours, setHours] = useState(2);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -57,7 +57,7 @@ export function ChargingPlanner({ onBook }: { onBook: (window: ChargingWindow) =
     <p role="status">{message}</p>
     {options.length > 0 && <ol>{options.map(({ from, to, cleanShare }) => (
       <li key={from}>{format.formatRange(new Date(from), new Date(to))} UK time: {cleanShare.toFixed(1)}% clean
-        {' '}<button onClick={() => onBook({ from, to, cleanShare })}>Book this window</button>
+        {' '}<button onClick={() => onBook({ from, to, cleanShare }, chargerId ? Number(chargerId) : undefined)}>Book this window</button>
       </li>
     ))}</ol>}
   </section>;

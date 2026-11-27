@@ -10,9 +10,9 @@ import { createRoot } from 'react-dom/client';
 function App() {
   const [draft, setDraft] = useState<BookingDraft & { version: number }>();
 
-  function bookWindow({ from, to }: ChargingWindow) {
+  function bookWindow({ from, to }: ChargingWindow, chargerId?: number) {
     const hours = (Date.parse(to) - Date.parse(from)) / 3_600_000;
-    setDraft(previous => ({ start: from, hours, version: (previous?.version ?? 0) + 1 }));
+    setDraft(previous => ({ start: from, hours, chargerId, version: (previous?.version ?? 0) + 1 }));
   }
 
   return <main>
