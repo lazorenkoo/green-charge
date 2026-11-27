@@ -49,5 +49,21 @@ class ReservationRepository {
         return new Reservation(id, chargerId, startsAt, endsAt);
     }
 
+    List<BusyPeriod> busyPeriods(int chargerId, OffsetDateTime from, OffsetDateTime to) {
+        return db.sql("""
+                SELECT starts_at, ends_at FROM reservations
+                WHERE charger_id = :chargerId
+                  AND tstzrange(starts_at, ends_at, '[)') && tstzrange(:from, :to, '[)')
+                ORDER BY starts_at
+                """)
+                .param("chargerId", chargerId)
+                .param("from", from)
+                .param("to", to)
+                .query(BusyPeriod.class)
+                .list();
+    }
+
+    record BusyPeriod(OffsetDateTime startsAt, OffsetDateTime endsAt) {}
+
     record Reservation(UUID id, int chargerId, OffsetDateTime startsAt, OffsetDateTime endsAt) {}
 }
