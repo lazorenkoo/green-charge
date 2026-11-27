@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { loadChargingOptions, type ChargingWindow } from './api';
+
+import { loadChargers, type Charger } from './bookingApi';
 
 export function ChargingPlanner({ onBook }: { onBook: (window: ChargingWindow) => void }) {
   const [hours, setHours] = useState(2);
@@ -7,6 +9,14 @@ export function ChargingPlanner({ onBook }: { onBook: (window: ChargingWindow) =
   const [message, setMessage] = useState('');
   const [finishBy, setFinishBy] = useState('');
   const [options, setOptions] = useState<ChargingWindow[]>([]);
+  const [chargers, setChargers] = useState<Charger[]>([]);
+  const [chargerId, setChargerId] = useState('');
+  useEffect(() => {
+    const request = new AbortController();
+    loadChargers(request.signal).then(setChargers).catch(() => {});
+    return () => request.abort();
+  }, []);
+
   const format = new Intl.DateTimeFormat('en-GB', {
     dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/London',
   });
@@ -21,7 +31,7 @@ export function ChargingPlanner({ onBook }: { onBook: (window: ChargingWindow) =
     setBusy(true);
     setMessage('');
     try {
-      const windows = await loadChargingOptions(hours, deadline?.toISOString());
+      const windows = await loadChargingOptions(hours, deadline?.toISOString(), chargerId ? Number(chargerId) : undefined);
       setOptions(windows);
       if (!windows.length) setMessage('No full charging window fits. Try fewer hours or a later deadline.');
     } catch {
@@ -36,6 +46,13 @@ export function ChargingPlanner({ onBook }: { onBook: (window: ChargingWindow) =
     <label>Hours <input type="number" min="1" max="6" value={hours || ''} onChange={event => setHours(event.target.valueAsNumber || 0)} /></label>
     <label>Finish by (optional, your local time) <input type="datetime-local" value={finishBy}
       disabled={busy} onChange={event => setFinishBy(event.target.value)} /></label>
+    {chargers.length > 0 && <label>Charger <select value={chargerId} disabled={busy} onChange={event => {
+      setChargerId(event.target.value);
+      setOptions([]);
+    }}>
+      <option value="">All times (ignore availability)</option>
+      {chargers.map(charger => <option key={charger.id} value={charger.id}>{charger.name}, {charger.location}</option>)}
+    </select></label>}
     <button disabled={busy || !Number.isInteger(hours) || hours < 1 || hours > 6} onClick={find}>{busy ? 'Searching...' : 'Find window'}</button>
     <p role="status">{message}</p>
     {options.length > 0 && <ol>{options.map(({ from, to, cleanShare }) => (

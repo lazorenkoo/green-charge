@@ -33,8 +33,9 @@ export function loadChargingWindow(hours: number) {
   return request<ChargingWindow>('/charging-window?hours=' + hours);
 }
 
-export function loadChargingOptions(hours: number, finishBy?: string) {
+export function loadChargingOptions(hours: number, finishBy?: string, chargerId?: number) {
   const params = new URLSearchParams({ hours: String(hours) });
   if (finishBy) params.set('finishBy', finishBy);
+  if (chargerId !== undefined) params.set('chargerId', String(chargerId));
   return request<ChargingWindow[]>('/charging-windows?' + params);
 }
