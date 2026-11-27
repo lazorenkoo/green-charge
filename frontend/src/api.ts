@@ -27,8 +27,14 @@ export function loadDailyMix(signal: AbortSignal) {
   return request<DailyMix[]>('/energy-mix', { signal });
 }
 
-type ChargingWindow = { from: string; to: string; cleanShare: number };
+export type ChargingWindow = { from: string; to: string; cleanShare: number };
 
 export function loadChargingWindow(hours: number) {
   return request<ChargingWindow>('/charging-window?hours=' + hours);
+}
+
+export function loadChargingOptions(hours: number, finishBy?: string) {
+  const params = new URLSearchParams({ hours: String(hours) });
+  if (finishBy) params.set('finishBy', finishBy);
+  return request<ChargingWindow[]>('/charging-windows?' + params);
 }
