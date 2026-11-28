@@ -19,9 +19,13 @@ function App() {
   }
 
   return <main>
-    <h1>Green Charge</h1>
-    <LanguageSwitch />
-    <ThemeSwitch />
+    <header className="app-header">
+      <h1>Green Charge</h1>
+      <div className="app-settings">
+        <LanguageSwitch />
+        <ThemeSwitch />
+      </div>
+    </header>
     <EnergyMix />
     <ChargingPlanner onBook={bookWindow} />
     <Bookings draft={draft} />
