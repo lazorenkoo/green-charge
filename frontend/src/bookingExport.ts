@@ -25,3 +25,24 @@ export function calendarFile(bookings: Reservation[], chargers: Charger[], now =
   }
   return [...lines, 'END:VCALENDAR', ''].join('\r\n');
 }
+
+function csvCell(value: string) {
+  const safe = /^[\t\r\n]|^\s*[=+@-]/u.test(value) ? "'" + value : value;
+  return '"' + safe.replace(/"/g, '""') + '"';
+}
+
+export function csvFile(bookings: Reservation[], chargers: Charger[], language: 'en' | 'pl') {
+  const headers = language === 'pl'
+    ? ['Ładowarka', 'Lokalizacja', 'Początek (UTC)', 'Koniec (UTC)']
+    : ['Charger', 'Location', 'Start (UTC)', 'End (UTC)'];
+  const rows = bookings.map(booking => {
+    const charger = chargers.find(item => item.id === booking.chargerId);
+    return [
+      charger?.name ?? String(booking.chargerId),
+      charger?.location ?? '',
+      new Date(booking.startsAt).toISOString(),
+      new Date(booking.endsAt).toISOString(),
+    ];
+  });
+  return '\uFEFF' + [headers, ...rows].map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
+}
