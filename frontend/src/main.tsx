@@ -1,4 +1,5 @@
 import './styles.css';
+import { ThemeSwitch } from './ThemeSwitch';
 import { useState } from 'react';
 import { Bookings } from './Bookings';
 import type { BookingDraft } from './BookingForm';
@@ -17,6 +18,7 @@ function App() {
 
   return <main>
     <h1>Green Charge</h1>
+    <ThemeSwitch />
     <EnergyMix />
     <ChargingPlanner onBook={bookWindow} />
     <Bookings draft={draft} />

@@ -1,0 +1,13 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  color: #e5ece6;
+  background: #171e19;
+}
+
+[data-theme="dark"] :is(input, select, button, .booking-week > li) {
+  background: #222e26;
+  color: inherit;
+  border-color: #627868;
+}
+
+[data-theme="dark"] :focus-visible { outline-color: #9bd6ab; }
