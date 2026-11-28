@@ -1,9 +1,6 @@
 import type { Charger, Reservation } from './bookingApi';
 
-const ukTime = new Intl.DateTimeFormat('en-GB', {
-  dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/London',
-});
-
+import { useLanguage } from './language';
 type Props = {
   chargers: Charger[];
   reservations: Reservation[];
@@ -12,15 +9,19 @@ type Props = {
 };
 
 export function ReservationList({ chargers, reservations, cancelling, onCancel }: Props) {
+  const pl = useLanguage().language === 'pl';
+  const ukTime = new Intl.DateTimeFormat(pl ? 'pl-PL' : 'en-GB', {
+    dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/London',
+  });
   return <section>
-    <h2>Your bookings</h2>
-    {reservations.length === 0 ? <p>No bookings yet.</p> : <ul>
+    <h2>{pl ? 'Twoje rezerwacje' : 'Your bookings'}</h2>
+    {reservations.length === 0 ? <p>{pl ? 'Brak rezerwacji.' : 'No bookings yet.'}</p> : <ul>
       {reservations.map(booking => (
         <li key={booking.id}>
-          <strong>{chargers.find(charger => charger.id === booking.chargerId)?.name ?? 'Charger ' + booking.chargerId}</strong>
-          <p>{ukTime.formatRange(new Date(booking.startsAt), new Date(booking.endsAt))} UK time</p>
+          <strong>{chargers.find(charger => charger.id === booking.chargerId)?.name ?? (pl ? 'Ładowarka ' : 'Charger ') + booking.chargerId}</strong>
+          <p>{ukTime.formatRange(new Date(booking.startsAt), new Date(booking.endsAt))} {pl ? 'czasu brytyjskiego' : 'UK time'}</p>
           <button disabled={cancelling !== null} onClick={() => onCancel(booking.id)}>
-            {cancelling === booking.id ? 'Cancelling...' : 'Cancel booking'}
+            {cancelling === booking.id ? (pl ? 'Anulowanie…' : 'Cancelling...') : (pl ? 'Anuluj rezerwację' : 'Cancel booking')}
           </button>
         </li>
       ))}
