@@ -1,6 +1,8 @@
 import { useEffect, useRef, type FormEvent } from 'react';
 import type { Charger } from './bookingApi';
 
+import { useLanguage } from './language';
+
 export type BookingDraft = { start: string; hours: number; chargerId?: number };
 
 function localInputTime(value: string) {
@@ -16,6 +18,7 @@ type Props = {
 };
 
 export function BookingForm({ chargers, saving, onBook, draft }: Props) {
+  const pl = useLanguage().language === 'pl';
   const chargerSelect = useRef<HTMLSelectElement>(null);
   useEffect(() => {
     if (draft) chargerSelect.current?.focus();
@@ -31,13 +34,13 @@ export function BookingForm({ chargers, saving, onBook, draft }: Props) {
   }
 
   return <form onSubmit={submit}>
-    <h2>Book a charger</h2>
-    <label>Charger <select ref={chargerSelect} name="charger" defaultValue={draft?.chargerId ?? ""} required>
-      <option value="">Choose a charger</option>
+    <h2>{pl ? 'Zarezerwuj ładowarkę' : 'Book a charger'}</h2>
+    <label>{pl ? 'Ładowarka' : 'Charger'} <select ref={chargerSelect} name="charger" defaultValue={draft?.chargerId ?? ""} required>
+      <option value="">{pl ? 'Wybierz ładowarkę' : 'Choose a charger'}</option>
       {chargers.map(charger => <option key={charger.id} value={charger.id}>{charger.name}, {charger.location}</option>)}
     </select></label>
-    <label>Start (your local time) <input type="datetime-local" name="start" defaultValue={draft && localInputTime(draft.start)} required /></label>
-    <label>Hours <input type="number" name="hours" min="1" max="6" defaultValue={draft?.hours ?? 1} required /></label>
-    <button disabled={saving || chargers.length === 0}>{saving ? 'Booking...' : 'Book charger'}</button>
+    <label>{pl ? 'Początek (czas lokalny)' : 'Start (your local time)'} <input type="datetime-local" name="start" defaultValue={draft && localInputTime(draft.start)} required /></label>
+    <label>{pl ? 'Liczba godzin' : 'Hours'} <input type="number" name="hours" min="1" max="6" defaultValue={draft?.hours ?? 1} required /></label>
+    <button disabled={saving || chargers.length === 0}>{saving ? (pl ? 'Rezerwowanie…' : 'Booking...') : (pl ? 'Zarezerwuj' : 'Book charger')}</button>
   </form>;
 }
