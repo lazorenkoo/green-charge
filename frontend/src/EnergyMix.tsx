@@ -1,3 +1,4 @@
+import './energyMix.css';
 import { useEffect, useState } from 'react';
 import { loadDailyMix, type DailyMix } from './api';
 
@@ -37,11 +38,14 @@ export function EnergyMix() {
   return (
     <section aria-labelledby="energy-title">
       <h2 id="energy-title">{pl ? 'Prognoza energii w Wielkiej Brytanii' : 'UK energy forecast'}</h2>
-      <ul>{days.map(day => (
+      <ul className="forecast-days">{days.map(day => (
         <li key={day.date}>
           {dateLabel.format(new Date(day.date))}: {day.cleanShare === null ? (pl ? 'Brak danych' : 'No data') : percent.format(day.cleanShare / 100) + (pl ? ' czystej energii' : ' clean')}
           {day.availableSlots < day.expectedSlots && (pl ? ' (niepełna prognoza)' : ' (partial forecast)')}
           {day.date === cleanest?.date && <strong>{pl ? ' Najczystszy pełny dzień' : ' Cleanest full day'}</strong>}
+          {day.cleanShare !== null && <meter min={0} max={100} value={day.cleanShare}
+            className={day.availableSlots < day.expectedSlots ? 'forecast-partial' : undefined}
+            aria-label={pl ? 'Udział czystej energii' : 'Clean energy share'} />}
           {Object.keys(day.shares).length > 0 && (
             <details>
               <summary>{pl ? 'Źródła energii' : 'Energy sources'}</summary>
