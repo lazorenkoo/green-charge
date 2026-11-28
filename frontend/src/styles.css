@@ -53,3 +53,31 @@ button:disabled { cursor: default; opacity: 0.65; }
   justify-content: space-between;
   padding-block: 0.7rem 1.25rem;
 }
+
+.booking-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.booking-form h2 { grid-column: 1 / -1; }
+.booking-form label { margin: 0; }
+.booking-form :is(input, select) {
+  display: block;
+  width: 100%;
+  margin-top: 0.2rem;
+}
+
+.booking-form button { justify-self: start; }
+:root .planner-fields button, :root .booking-form button {
+  background: #245c39;
+  border-color: #245c39;
+  color: white;
+}
+
+[data-theme="dark"] .planner-fields button, [data-theme="dark"] .booking-form button {
+  background: #a1d6ad;
+  border-color: #a1d6ad;
+  color: #17261b;
+}

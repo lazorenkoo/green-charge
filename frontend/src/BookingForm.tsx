@@ -33,7 +33,7 @@ export function BookingForm({ chargers, saving, onBook, draft }: Props) {
     onBook({ chargerId: Number(fields.get('charger')), start: start.toISOString(), hours: Number(fields.get('hours')) });
   }
 
-  return <form onSubmit={submit}>
+  return <form className="booking-form" onSubmit={submit}>
     <h2>{pl ? 'Zarezerwuj ładowarkę' : 'Book a charger'}</h2>
     <label>{pl ? 'Ładowarka' : 'Charger'} <select ref={chargerSelect} name="charger" defaultValue={draft?.chargerId ?? ""} required>
       <option value="">{pl ? 'Wybierz ładowarkę' : 'Choose a charger'}</option>
