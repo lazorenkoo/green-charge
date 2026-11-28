@@ -1,4 +1,6 @@
 import './styles.css';
+import { LanguageProvider } from './language';
+import { LanguageSwitch } from './LanguageSwitch';
 import { ThemeSwitch } from './ThemeSwitch';
 import { useState } from 'react';
 import { Bookings } from './Bookings';
@@ -18,6 +20,7 @@ function App() {
 
   return <main>
     <h1>Green Charge</h1>
+    <LanguageSwitch />
     <ThemeSwitch />
     <EnergyMix />
     <ChargingPlanner onBook={bookWindow} />
@@ -25,4 +28,4 @@ function App() {
   </main>;
 }
 
-createRoot(document.getElementById('root')!).render(<App />);
+createRoot(document.getElementById('root')!).render(<LanguageProvider><App /></LanguageProvider>);
