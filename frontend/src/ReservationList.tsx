@@ -1,3 +1,4 @@
+import { BookingDownloads } from './BookingDownloads';
 import type { Charger, Reservation } from './bookingApi';
 
 import { useLanguage } from './language';
@@ -15,6 +16,7 @@ export function ReservationList({ chargers, reservations, cancelling, onCancel }
   });
   return <section>
     <h2>{pl ? 'Twoje rezerwacje' : 'Your bookings'}</h2>
+    {reservations.length > 0 && <BookingDownloads reservations={reservations} chargers={chargers} />}
     {reservations.length === 0 ? <p>{pl ? 'Brak rezerwacji.' : 'No bookings yet.'}</p> : <ul>
       {reservations.map(booking => (
         <li key={booking.id}>
