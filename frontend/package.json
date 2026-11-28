@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "test": "node --test tests/bookingCalendar.test.ts"
+    "test": "node --test"
   },
   "dependencies": {
     "react": "^19.3.1",
