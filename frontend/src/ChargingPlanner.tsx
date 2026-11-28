@@ -43,7 +43,8 @@ export function ChargingPlanner({ onBook }: { onBook: (window: ChargingWindow, c
 
   return <section>
     <h2>Best charging time</h2>
-    <label>Hours <input type="number" min="1" max="6" value={hours || ''} onChange={event => setHours(event.target.valueAsNumber || 0)} /></label>
+    <form className="planner-fields" onSubmit={event => { event.preventDefault(); void find(); }}>
+    <label>Hours <input type="number" min="1" max="6" disabled={busy} value={hours || ''} onChange={event => setHours(event.target.valueAsNumber || 0)} /></label>
     <label>Finish by (optional, your local time) <input type="datetime-local" value={finishBy}
       disabled={busy} onChange={event => setFinishBy(event.target.value)} /></label>
     {chargers.length > 0 && <label>Charger <select value={chargerId} disabled={busy} onChange={event => {
@@ -53,7 +54,8 @@ export function ChargingPlanner({ onBook }: { onBook: (window: ChargingWindow, c
       <option value="">All times (ignore availability)</option>
       {chargers.map(charger => <option key={charger.id} value={charger.id}>{charger.name}, {charger.location}</option>)}
     </select></label>}
-    <button disabled={busy || !Number.isInteger(hours) || hours < 1 || hours > 6} onClick={find}>{busy ? 'Searching...' : 'Find window'}</button>
+    <button disabled={busy || !Number.isInteger(hours) || hours < 1 || hours > 6} type="submit">{busy ? 'Searching...' : 'Find window'}</button>
+    </form>
     <p role="status">{message}</p>
     {options.length > 0 && <ol>{options.map(({ from, to, cleanShare }) => (
       <li key={from}>{format.formatRange(new Date(from), new Date(to))} UK time: {cleanShare.toFixed(1)}% clean
