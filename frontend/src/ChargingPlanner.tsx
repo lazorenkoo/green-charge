@@ -61,12 +61,12 @@ export function ChargingPlanner({ onBook }: { onBook: (window: ChargingWindow, c
     </select></label>}
     <button disabled={busy || !Number.isInteger(hours) || hours < 1 || hours > 6} type="submit">{busy ? (pl ? 'Wyszukiwanie…' : 'Searching...') : (pl ? 'Znajdź termin' : 'Find window')}</button>
     </form>
-    <p role="status">{
+    <div role="status">{
       message === 'past' ? (pl ? 'Wybierz termin w przyszłości.' : 'Choose a deadline in the future.') :
       message === 'empty' ? (pl ? 'Brak pasującego terminu. Skróć ładowanie lub wybierz późniejszy termin.' : 'No full charging window fits. Try fewer hours or a later deadline.') :
       message === 'error' ? (pl ? 'Nie udało się wyszukać terminu. Spróbuj ponownie.' : 'Could not load charging windows. Try again.') : ''
-    }</p>
-    {options.length > 0 && <ol>{options.map(({ from, to, cleanShare }) => (
+    }</div>
+    {options.length > 0 && <ol className="window-results">{options.map(({ from, to, cleanShare }) => (
       <li key={from}>{format.formatRange(new Date(from), new Date(to))} {pl ? 'czasu brytyjskiego' : 'UK time'}: {cleanShare.toLocaleString(locale, { maximumFractionDigits: 1 })}% {pl ? 'czystej energii' : 'clean'}
         {' '}<button onClick={() => onBook({ from, to, cleanShare }, chargerId ? Number(chargerId) : undefined)}>{pl ? 'Zarezerwuj ten termin' : 'Book this window'}</button>
       </li>

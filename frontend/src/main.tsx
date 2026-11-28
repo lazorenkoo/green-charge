@@ -26,8 +26,10 @@ function App() {
         <ThemeSwitch />
       </div>
     </header>
-    <EnergyMix />
-    <ChargingPlanner onBook={bookWindow} />
+    <div className="charging-overview">
+      <EnergyMix />
+      <ChargingPlanner onBook={bookWindow} />
+    </div>
     <Bookings draft={draft} />
   </main>;
 }

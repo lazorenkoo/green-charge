@@ -81,3 +81,30 @@ button:disabled { cursor: default; opacity: 0.65; }
   border-color: #a1d6ad;
   color: #17261b;
 }
+
+.charging-overview {
+  display: grid;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding-block: 1rem 1.5rem;
+  border-top: 1px solid var(--divider);
+}
+
+:root { --divider: #d5e4da; }
+:root[data-theme="dark"] { --divider: #425548; }
+main > :is(section, form) { border-color: var(--divider); }
+.charging-overview > * { min-width: 0; }
+.charging-overview .forecast-days { grid-template-columns: 1fr; gap: 0.65rem; }
+.charging-overview .forecast-days > li { padding-bottom: 0.55rem; border-bottom: 1px solid var(--divider); }
+.charging-overview details { font-size: 0.875rem; }
+.window-results { margin-block: 0.8rem 0; padding-inline-start: 1.4rem; }
+.window-results li { padding-block: 0.4rem; }
+.window-results button { margin-block-start: 0.25rem; }
+.charging-overview [role="status"]:not(:empty) { margin-top: 0.75rem; }
+
+@media (min-width: 52rem) {
+  .charging-overview { grid-template-columns: 2fr 3fr; }
+  .charging-overview > section + section {
+    border-inline-start: 1px solid var(--divider);
+    padding-inline-start: clamp(1rem, 3vw, 2rem);
+  }
+}
