@@ -1,3 +1,4 @@
+import { parseUkInput } from './ukTime';
 import { DeadlineField } from './DeadlineField';
 import { ChargingResults } from './ChargingResults';
 import { useEffect, useState } from 'react';
@@ -12,7 +13,7 @@ export function ChargingPlanner({ onBook }: { onBook: (window: ChargingWindow, c
   const pl = language === 'pl';
   const [hours, setHours] = useState(2);
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState<'past' | 'empty' | 'error' | ''>('');
+  const [message, setMessage] = useState<'invalid' | 'past' | 'empty' | 'error' | ''>('');
   const [finishBy, setFinishBy] = useState('');
   const [options, setOptions] = useState<ChargingWindow[]>([]);
   const [chargers, setChargers] = useState<Charger[]>([]);
@@ -24,8 +25,9 @@ export function ChargingPlanner({ onBook }: { onBook: (window: ChargingWindow, c
   }, []);
 
   async function find() {
-    const deadline = finishBy ? new Date(finishBy) : undefined;
+    const deadline = finishBy ? parseUkInput(finishBy) : null;
     setOptions([]);
+    if (finishBy && !deadline) { setMessage('invalid'); return; }
     if (deadline && !(deadline.getTime() > Date.now())) {
       setMessage('past');
       return;
@@ -58,6 +60,7 @@ export function ChargingPlanner({ onBook }: { onBook: (window: ChargingWindow, c
     <button disabled={busy || !Number.isInteger(hours) || hours < 1 || hours > 6} type="submit">{busy ? (pl ? 'Wyszukiwanie…' : 'Searching...') : (pl ? 'Znajdź termin' : 'Find window')}</button>
     </form>
     <div role="status">{
+      message === 'invalid' ? (pl ? 'Ta godzina nie istnieje w czasie brytyjskim.' : 'That time does not exist in the UK.') :
       message === 'past' ? (pl ? 'Wybierz termin w przyszłości.' : 'Choose a deadline in the future.') :
       message === 'empty' ? (pl ? 'Brak pasującego terminu. Skróć ładowanie lub wybierz późniejszy termin.' : 'No full charging window fits. Try fewer hours or a later deadline.') :
       message === 'error' ? (pl ? 'Nie udało się wyszukać terminu. Spróbuj ponownie.' : 'Could not load charging windows. Try again.') : ''

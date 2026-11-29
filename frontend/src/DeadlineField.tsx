@@ -6,7 +6,7 @@ type Props = { value: string; disabled: boolean; onChange: (value: string) => vo
 export function DeadlineField({ value, disabled, onChange }: Props) {
   const pl = useLanguage().language === 'pl';
   return <label>
-    {pl ? 'Zakończ do (opcjonalnie)' : 'Finish by (optional)'}
+    {pl ? 'Zakończ do (czas brytyjski)' : 'Finish by (UK time)'}
     <span className="deadline-field">
       <input type="datetime-local" value={value} disabled={disabled}
         onChange={event => onChange(event.target.value)} />
