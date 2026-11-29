@@ -1,3 +1,4 @@
+import { ChargingResults } from './ChargingResults';
 import { useEffect, useState } from 'react';
 import { loadChargingOptions, type ChargingWindow } from './api';
 
@@ -8,7 +9,6 @@ import { useLanguage } from './language';
 export function ChargingPlanner({ onBook }: { onBook: (window: ChargingWindow, chargerId?: number) => void }) {
   const { language } = useLanguage();
   const pl = language === 'pl';
-  const locale = pl ? 'pl-PL' : 'en-GB';
   const [hours, setHours] = useState(2);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<'past' | 'empty' | 'error' | ''>('');
@@ -21,10 +21,6 @@ export function ChargingPlanner({ onBook }: { onBook: (window: ChargingWindow, c
     loadChargers(request.signal).then(setChargers).catch(() => {});
     return () => request.abort();
   }, []);
-
-  const format = new Intl.DateTimeFormat(locale, {
-    dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/London',
-  });
 
   async function find() {
     const deadline = finishBy ? new Date(finishBy) : undefined;
@@ -66,10 +62,6 @@ export function ChargingPlanner({ onBook }: { onBook: (window: ChargingWindow, c
       message === 'empty' ? (pl ? 'Brak pasującego terminu. Skróć ładowanie lub wybierz późniejszy termin.' : 'No full charging window fits. Try fewer hours or a later deadline.') :
       message === 'error' ? (pl ? 'Nie udało się wyszukać terminu. Spróbuj ponownie.' : 'Could not load charging windows. Try again.') : ''
     }</div>
-    {options.length > 0 && <ol className="window-results">{options.map(({ from, to, cleanShare }) => (
-      <li key={from}>{format.formatRange(new Date(from), new Date(to))} {pl ? 'czasu brytyjskiego' : 'UK time'}: {cleanShare.toLocaleString(locale, { maximumFractionDigits: 1 })}% {pl ? 'czystej energii' : 'clean'}
-        {' '}<button onClick={() => onBook({ from, to, cleanShare }, chargerId ? Number(chargerId) : undefined)}>{pl ? 'Zarezerwuj ten termin' : 'Book this window'}</button>
-      </li>
-    ))}</ol>}
+    <ChargingResults windows={options} onBook={window => onBook(window, chargerId ? Number(chargerId) : undefined)} />
   </section>;
 }
