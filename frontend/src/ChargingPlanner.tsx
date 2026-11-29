@@ -1,3 +1,4 @@
+import { DeadlineField } from './DeadlineField';
 import { ChargingResults } from './ChargingResults';
 import { useEffect, useState } from 'react';
 import { loadChargingOptions, type ChargingWindow } from './api';
@@ -46,8 +47,7 @@ export function ChargingPlanner({ onBook }: { onBook: (window: ChargingWindow, c
     <h2>{pl ? 'Najlepszy czas ładowania' : 'Best charging time'}</h2>
     <form className="planner-fields" onSubmit={event => { event.preventDefault(); void find(); }}>
     <label>{pl ? 'Liczba godzin' : 'Hours'} <input type="number" min="1" max="6" disabled={busy} value={hours || ''} onChange={event => setHours(event.target.valueAsNumber || 0)} /></label>
-    <label>{pl ? 'Zakończ do (opcjonalnie)' : 'Finish by (optional)'} <input type="datetime-local" value={finishBy}
-      disabled={busy} onChange={event => setFinishBy(event.target.value)} /></label>
+    <DeadlineField value={finishBy} disabled={busy} onChange={setFinishBy} />
     {chargers.length > 0 && <label>{pl ? 'Ładowarka' : 'Charger'} <select value={chargerId} disabled={busy} onChange={event => {
       setChargerId(event.target.value);
       setOptions([]);

@@ -1,0 +1,19 @@
+.deadline-field { display: block; position: relative; }
+.deadline-field > span {
+  position: absolute;
+  inset: 0 2.4rem 0 0.65rem;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  color: var(--muted);
+  font-weight: 400;
+}
+.deadline-field:has(> span) input:not(:focus)::-webkit-datetime-edit { visibility: hidden; }
+.deadline-field:focus-within > span { visibility: hidden; }
+
+.app-settings {
+  padding: 0.3rem 0.45rem;
+  border: 1px solid var(--divider);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
