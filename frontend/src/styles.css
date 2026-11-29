@@ -108,3 +108,26 @@ main > :is(section, form) { border-color: var(--divider); }
     padding-inline-start: clamp(1rem, 3vw, 2rem);
   }
 }
+
+:root { --surface: #fff; --muted: #46584c; }
+:root[data-theme="dark"] { --surface: #202a23; --muted: #b6c4b8; }
+main { padding: clamp(1rem, 3vw, 2rem); }
+.app-header { padding-block: 0.35rem 1.45rem; }
+.app-header h1 { letter-spacing: -0.045em; }
+.app-settings { font-size: 0.875rem; }
+
+.charging-overview {
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: 0.85rem;
+  padding: clamp(0.9rem, 3vw, 1.5rem);
+  margin-bottom: 1.35rem;
+}
+
+.forecast-reading { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+.forecast-reading time, .forecast-days small { color: var(--muted); }
+.forecast-reading strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.forecast-days summary { cursor: pointer; }
+.forecast-days dl > div { display: flex; justify-content: space-between; gap: 0.5rem; }
+.forecast-days dd { margin: 0; font-variant-numeric: tabular-nums; }
+.window-results li + li { border-top: 1px solid var(--divider); }

@@ -40,8 +40,11 @@ export function EnergyMix() {
       <h2 id="energy-title">{pl ? 'Prognoza energii w Wielkiej Brytanii' : 'UK energy forecast'}</h2>
       <ul className="forecast-days">{days.map(day => (
         <li key={day.date}>
-          {dateLabel.format(new Date(day.date))}: {day.cleanShare === null ? (pl ? 'Brak danych' : 'No data') : percent.format(day.cleanShare / 100) + (pl ? ' czystej energii' : ' clean')}
-          {day.availableSlots < day.expectedSlots && (pl ? ' (niepełna prognoza)' : ' (partial forecast)')}
+          <div className="forecast-reading">
+            <time dateTime={day.date}>{dateLabel.format(new Date(day.date))}</time>
+            <strong>{day.cleanShare === null ? (pl ? 'Brak danych' : 'No data') : percent.format(day.cleanShare / 100)}</strong>
+          </div>
+          {day.cleanShare !== null && day.availableSlots < day.expectedSlots && <small>{pl ? 'Niepełna prognoza' : 'Partial forecast'}</small>}
           {day.date === cleanest?.date && <strong>{pl ? ' Najczystszy pełny dzień' : ' Cleanest full day'}</strong>}
           {day.cleanShare !== null && <meter min={0} max={100} value={day.cleanShare}
             className={day.availableSlots < day.expectedSlots ? 'forecast-partial' : undefined}
