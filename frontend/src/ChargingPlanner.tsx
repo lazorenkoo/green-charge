@@ -50,13 +50,13 @@ export function ChargingPlanner({ onBook }: { onBook: (window: ChargingWindow, c
     <h2>{pl ? 'Najlepszy czas ładowania' : 'Best charging time'}</h2>
     <form className="planner-fields" onSubmit={event => { event.preventDefault(); void find(); }}>
     <label>{pl ? 'Liczba godzin' : 'Hours'} <input type="number" min="1" max="6" disabled={busy} value={hours || ''} onChange={event => setHours(event.target.valueAsNumber || 0)} /></label>
-    <label>{pl ? 'Zakończ do (opcjonalnie, czas lokalny)' : 'Finish by (optional, your local time)'} <input type="datetime-local" value={finishBy}
+    <label>{pl ? 'Zakończ do (opcjonalnie)' : 'Finish by (optional)'} <input type="datetime-local" value={finishBy}
       disabled={busy} onChange={event => setFinishBy(event.target.value)} /></label>
     {chargers.length > 0 && <label>{pl ? 'Ładowarka' : 'Charger'} <select value={chargerId} disabled={busy} onChange={event => {
       setChargerId(event.target.value);
       setOptions([]);
     }}>
-      <option value="">{pl ? 'Bez sprawdzania dostępności' : 'All times (ignore availability)'}</option>
+      <option value="">{pl ? 'Bez sprawdzania dostępności' : 'Any charger'}</option>
       {chargers.map(charger => <option key={charger.id} value={charger.id}>{charger.name}, {charger.location}</option>)}
     </select></label>}
     <button disabled={busy || !Number.isInteger(hours) || hours < 1 || hours > 6} type="submit">{busy ? (pl ? 'Wyszukiwanie…' : 'Searching...') : (pl ? 'Znajdź termin' : 'Find window')}</button>
