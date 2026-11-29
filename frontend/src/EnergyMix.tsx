@@ -18,6 +18,7 @@ export function EnergyMix() {
   const percent = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1 });
   const [days, setDays] = useState<DailyMix[]>();
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const request = new AbortController();
@@ -25,10 +26,19 @@ export function EnergyMix() {
       if (!request.signal.aborted) setFailed(true);
     });
     return () => request.abort();
-  }, []);
+  }, [attempt]);
 
-  if (failed) return <p role="alert">{pl ? 'Nie udało się wczytać prognozy.' : 'Could not load the energy forecast.'}</p>;
-  if (!days) return <p role="status">{pl ? 'Wczytywanie prognozy…' : 'Loading energy forecast...'}</p>;
+  if (!days) return <section aria-labelledby="energy-title">
+    <h2 id="energy-title">{pl ? 'Prognoza energii w Wielkiej Brytanii' : 'UK energy forecast'}</h2>
+    <div className="forecast-status">
+      {failed ? <>
+        <p role="alert">{pl ? 'Prognoza jest niedostępna.' : 'Forecast unavailable.'}</p>
+        <button type="button" onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>
+          {pl ? 'Spróbuj ponownie' : 'Retry'}
+        </button>
+      </> : <p role="status">{pl ? 'Wczytywanie prognozy…' : 'Loading forecast…'}</p>}
+    </div>
+  </section>;
 
   const cleanest = days.reduce<DailyMix | undefined>((best, day) => {
     if (day.cleanShare === null || day.availableSlots < day.expectedSlots) return best;
